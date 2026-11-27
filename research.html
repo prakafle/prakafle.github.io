@@ -28,8 +28,37 @@
 
   <main class="container">
     <h1>Research</h1>
-    <h2>Papers in progress</h2>
+    <h2>Papers</h2>
     <ul class="plain">
+      <li><strong>Beyond two jets: recovering the CP information of QCD radiation in gluon-fusion
+        H&rarr;&gamma;&gamma; with matrix-element and transformer-learned observables</strong> (submitted to arXiv, hep-ph, November 2026)<br>
+        <span class="tools"><strong>P. Kafle</strong>, K. Mohan, M. Yanez, N. Parekh, J. Huston, and K. Xie</span><br>
+        <p><strong>The question:</strong> If the Higgs boson's coupling to top quarks breaks CP symmetry, it leaves a fingerprint on the jets produced together with the Higgs. Every experimental analysis so far reads that fingerprint from just two jets, usually the two most energetic ones. But about a third of the selected events contain a third jet. How much CP information is thrown away by ignoring it, and can we get it back?</p>
+        <p><strong>What we did:</strong> We measured the information with the Fisher information on the CP-odd coupling b<sub>t</sub>, following it step by step from the hard partons, through the parton shower, to the jets a detector actually reconstructs, in H&rarr;&gamma;&gamma; plus jets at 13.6&nbsp;TeV. We then compared four ways to use the extra jets:</p>
+        <ul>
+          <li>the standard two-jet optimal observables on the two leading jets (the reference),</li>
+          <li>the same observables with all jets grouped into two, one on each side of the Higgs,</li>
+          <li>a new analytic observable built from the matrix element for a Higgs plus three partons (gg&rarr;Hggg), used whenever an event has a third jet,</li>
+          <li>learned observables from two transformer networks, the Particle Transformer (ParT) and the Lorentz-equivariant L-GATr, trained by regression on the matrix-element weights so that they are exactly odd or even under parity and drop straight into a standard template fit.</li>
+        </ul>
+        <p><strong>What we found:</strong></p>
+        <ul>
+          <li>Events with three hard partons are 56% of the selected signal but carry 68% of the information on b<sub>t</sub>. With three partons the CP-odd interference has five independent pieces instead of one, and the two-jet observables on the leading jets see only one of them: they keep 41% of the information at the hard-parton level and 27% after reconstruction.</li>
+          <li>Grouping the jets raises this to 57%, the three-jet matrix-element observable to 82%, and the learned observables reach the exact binned limit. Most of the information is lost in the parton shower, not in the detector. Even after reconstruction, the learned observables keep 1.70 times the information of the reference in three-parton events.</li>
+          <li>In a full analysis with backgrounds, systematic uncertainties and a parity-blind transformer classifier for signal-versus-background categories, the expected 68% CL half-width on b<sub>t</sub> at 300&nbsp;fb<sup>&minus;1</sup> shrinks from 0.263 (two leading jets) to 0.241 (grouped), 0.227 (analytic three-jet observable) and 0.210 (learned). Matching the learned observables with the standard approach would need about <strong>56% more data</strong>. The gain is the same at 3000&nbsp;fb<sup>&minus;1</sup> (0.081 to 0.065).</li>
+          <li>The analytic observable needs no training and gets about two thirds of the improvement. ParT and L-GATr perform equally well: Lorentz equivariance brought no advantage with our training samples. Pileup widens all intervals by 33 to 36% but leaves the ordering unchanged.</li>
+          <li>Read as a CP-mixing angle of the top Yukawa coupling, the expected limit is |&alpha;<sub>t</sub>| &lt; 37&deg; at 95% CL with 300&nbsp;fb<sup>&minus;1</sup>, about as strong as today's direct tt&#772;H measurements, and 8.2&deg; with 3000&nbsp;fb<sup>&minus;1</sup>.</li>
+        </ul>
+        <p>The main caveats: the three-jet CP terms are at leading order, and the intervals do not yet include a parton-shower modeling uncertainty, which matters because the gain comes from events whose jet count the shower decides.</p>
+        <figure class="paper-fig wide">
+          <img src="images/web/cp3-info-ladder.png" alt="Fraction of the exact Fisher information on b_t kept by each observable at hard-parton, particle and reconstruction level. For events with two hard partons all optimal and learned observables keep 0.61 to 0.65 at reco level. For events with three hard partons the learned ParT and L-GATr observables keep 0.46 and 0.44, the matched optimal observables 0.39, and the two-jet optimal observables on the two leading jets only 0.27" loading="lazy">
+          <figcaption>How much of the CP information each observable keeps, from the hard partons to the reconstructed event. With a third hard parton (right), the standard two-jet observables (purple) keep far less than the three-jet (green) and learned (orange, teal) observables.</figcaption>
+        </figure>
+        <figure class="paper-fig wide">
+          <img src="images/web/cp3-sensitivity.png" alt="Expected 68% CL half-width on b_t for five observables at 300 and 3000 inverse femtobarns. With systematics at 300 inverse femtobarns: grouped signed delta phi 0.362, two-jet optimal observables on the two leading jets 0.263, grouped 0.241, matched optimal observables 0.227, learned ParT 0.210. Pileup raises all of them by about a third" loading="lazy">
+          <figcaption>Expected 68% CL half-width on the CP-odd coupling b<sub>t</sub> (smaller is better), statistics only, with systematics and with pileup, at 300 and 3000&nbsp;fb<sup>&minus;1</sup>.</figcaption>
+        </figure>
+        <p class="tools">Tools: MadGraph5_aMC@NLO, Pythia&nbsp;8, Delphes, PyTorch (ParT, L-GATr), profile-likelihood fits, MSU HPCC &middot; <a href="https://github.com/prakafle/hyy-jets-cp">Code on GitHub</a></p></li>
       <li><strong>Optimal observables for CP violation in the Higgs–gluon coupling in
         H&rarr;&gamma;&gamma; plus two jets at the LHC</strong> (theory paper, in preparation)<br>
         <span class="tools"><strong>P. Kafle</strong>, K. Mohan, M. Yanez, N. Parekh, and J. Huston</span><br>
@@ -101,7 +130,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 Pratik Kafle &middot; Last updated: October 2026
+      &copy; 2026 Pratik Kafle &middot; Last updated: November 2026
     </div>
   </footer>
 </body>

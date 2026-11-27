@@ -28,7 +28,7 @@
 
   <main class="container">
     <h1>Quant Projects</h1>
-    <p class="tagline">Quantitative finance work: volatility forecasting, option pricing and stochastic calculus.</p>
+    <p class="tagline">Quantitative finance work: volatility forecasting, option pricing, prediction markets and stochastic calculus.</p>
 
     <div>
       <article class="project">
@@ -124,6 +124,27 @@
         <p>Momentum is real in volatility but not in returns, and the option market already prices it. What adds predictive value is the <em>structure</em> of the known equation. Heston's mean reversion forecasts implied vol, and jumps price the smile. Extra state variables and naive machine learning mostly overfit. The hardest part wasn't building models. It was not fooling myself: preventing leaks, using the right t-stats, checking what price I was really trading at, and asking whether a test could have said "yes" at all.</p>
         <p class="tools">Tools: Python (NumPy, pandas, SciPy, scikit-learn, PyTorch), Heston/Bates/double-Heston models, Fourier option pricing, HAR, GARCH, TimesFM, Monte Carlo, OptionMetrics (WRDS), HPC (SLURM, A100)</p>
         <p><a href="https://github.com/prakafle/heston-momentum">Code on GitHub</a></p>
+      </article>
+
+      <article class="project">
+        <h3>Will IShowSpeed's Stream Go Past 24 Hours? Pricing a Prediction Market Bet</h3>
+        <div class="where">Prediction markets, survival analysis · November 2026</div>
+        <p><strong>Problem:</strong> A prediction market asks whether IShowSpeed's next live stream will last more than 24 hours. What is the fair probability before he goes live, how should the price move once he is live, and what is a fair stake once the market's fees are included?</p>
+        <p><strong>Data:</strong> His full live history: 1376 YouTube live broadcasts (December 2018 to November 2026) with exact start and end times from the YouTube Data API, and 192 Twitch streams. One detail matters a lot here. YouTube cuts a broadcast at about 12 hours and Twitch at 48, so a single long stream shows up as several broadcasts. Counting broadcasts gives the wrong answer (0% over 24 hours on YouTube, 11% on Twitch). I merged broadcasts less than 15 minutes apart into one session, which gave 1268 sessions. Only 9 of them passed 24 hours, 7 of those since 2025.</p>
+        <p><strong>Approach:</strong> With only 9 events, no single model can be trusted, so I estimated the probability several independent ways and compared them: the raw base rate, Kaplan&ndash;Meier, parametric fits (log-logistic, a two-regime mixture), a generalized Pareto tail, hierarchical Bayesian models in NumPyro, and walk-forward logistic regression and LightGBM with conformal intervals. I then turned the survival curve into a live price, P(T &gt; 24 | T &gt; t) = S(24) / S(t), and worked out the break-even stakes with a 3% deposit fee and a 3% fee on winnings.</p>
+        <p><strong>Result:</strong></p>
+        <ul>
+          <li><strong>Before a stream starts,</strong> every method gives about 0.5 to 1% over his whole history, and about 2% over the last year, when long marathon streams became more common.</li>
+          <li><strong>Once he is live, the price moves fast.</strong> It is 1.6% after 3 hours, 6.8% after 5, 29% after 8, 60% after 12 and 90% after 20. Most of the repricing happens between hours 4 and 8.</li>
+          <li><strong>Fees create a no-trade zone.</strong> With 3% on deposits and 3% on winnings, the NO side can never break even when the stated price is below about 3%. A fresh stream, priced near 1%, is close to untradeable for NO.</li>
+          <li><strong>Live test:</strong> I tracked a real stream every 5 minutes and logged the model's price as it went. Five hours in, the price was 3.1%.</li>
+        </ul>
+        <figure class="wide">
+          <img src="images/web/speed-live-repricing.png" alt="Probability that a stream goes past 24 hours given how long it has already been live, rising from about 1% at the start to 29% at 8 hours and 90% at 20 hours, with a bootstrap 90% band; the number of sessions still live drops from 1268 at the start to 10 at 20 hours" loading="lazy">
+          <figcaption>The live price: probability of passing 24 hours given how long he has already been live, with a bootstrap 90% band. n is the number of past sessions still live at that hour.</figcaption>
+        </figure>
+        <p><strong>Limitations:</strong> Nine events over 24 hours is very few. Some YouTube "live" items are premieres of edited videos. Announcements say when he goes live but never how long. And the outcome is controlled by one person and his team, so insiders can know more than any model.</p>
+        <p class="tools">Tools: Python, YouTube Data API, survival analysis (Kaplan&ndash;Meier, log-logistic, GPD), NumPyro (NUTS), LightGBM, conformal prediction, HPC (SLURM)</p>
       </article>
 
       <article class="project">
