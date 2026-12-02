@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ML Projects | Pratik Kafle</title>
-  <meta name="description" content="Machine learning and data science projects by Pratik Kafle: interpretability, deep learning on satellite images, simulation-based inference, anomaly detection, and public-data analyses. Code on GitHub.">
+  <meta name="description" content="Machine learning and data science projects by Pratik Kafle: interpretability, deep learning on satellite images, simulation-based inference, anomaly detection, constrained reinforcement learning, and public-data analyses. Code on GitHub.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
@@ -112,6 +112,22 @@
           <figcaption>Coverage of 90% intervals across 39 operators, before and after conformal calibration.</figcaption>
         </figure>
         <p class="tools">Tools: Python, LightGBM, DuckDB, SQL, conformal prediction, SLURM</p>
+      </article>
+      <article class="project">
+        <h3>Constrained Reinforcement Learning for a Two-Echelon Inventory Network</h3>
+        <div class="where">Reinforcement learning, operations research · 2026 · <a href="https://github.com/prakafle/echelon-rl">github.com/prakafle/echelon-rl</a></div>
+        <p><strong>Problem:</strong> A warehouse buys from a supplier with a 4-day lead time and ships to three stores facing random, seasonal demand with hidden busy and quiet periods. It must keep a 95% fill rate and avoid swinging its supplier orders. Can an RL policy trained with Lagrange multipliers beat a tuned base-stock policy and a rolling-horizon linear program under the same constraints, and does that hold when conditions change?</p>
+        <p><strong>Approach:</strong> Framed it as a constrained MDP and wrote a vectorized NumPy simulator. Implemented PPO-Lagrangian and SAC-Lagrangian in PyTorch, with separate critics for reward and each constraint and multipliers updated by dual ascent, plus ablations without constraints and with a fixed penalty. Compared them against a tuned base-stock policy and a 14-day LP solved each day with HiGHS. Ran 5 seeds per method on the MSU HPCC with Slurm job arrays, tested all on the same 200 episodes with paired bootstrap and Wilcoxon tests, then on five stress tests nobody was trained or tuned on.</p>
+        <p><strong>Result:</strong> Tuned base-stock made the most money, about 0.5% more than PPO-Lagrangian, so RL did not beat the best baseline on profit. PPO-Lagrangian met both constraints on every seed with much steadier orders (0.08 against 0.19) and in more single episodes (81% against 52%). Both RL agents beat the LP by 250 to 280 per episode, and PPO came out on top with noisier demand. With longer lead times or a smaller supplier, RL fell apart: PPO's fill rate dropped to 85% and 69%, while the baselines, which take those values as inputs, adjusted on their own. Without the constraint terms PPO's fill rate fell to 91.9%.</p>
+        <figure class="wide">
+          <img src="images/web/ml-echelon-stress.png" alt="Profit, fill rate and order change per day for seven methods under normal conditions and five stress tests" loading="lazy">
+          <figcaption>Profit, fill rate and order smoothness for each method under normal conditions and five stress tests.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="images/web/ml-echelon-training.png" alt="Training curves of profit, the two constraint values and the two Lagrange multipliers, mean and spread over 5 seeds" loading="lazy">
+          <figcaption>Training over 5 seeds: the multipliers rise while a constraint is broken and fall back to zero once it is met.</figcaption>
+        </figure>
+        <p class="tools">Tools: Python, PyTorch, PPO, SAC, Lagrangian methods, linear programming (HiGHS), SLURM</p>
       </article>
     </div>
   </main>
