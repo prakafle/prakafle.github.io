@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ML Projects | Pratik Kafle</title>
-  <meta name="description" content="Machine learning and data science projects by Pratik Kafle: interpretability, deep learning on satellite images, simulation-based inference, anomaly detection, constrained reinforcement learning, and public-data analyses. Code on GitHub.">
+  <meta name="description" content="Machine learning and data science projects by Pratik Kafle: interpretability, deep learning on satellite images, simulation-based inference, anomaly detection, constrained reinforcement learning, LLM evaluation, and public-data analyses. Code on GitHub.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
@@ -128,6 +128,18 @@
           <figcaption>Training over 5 seeds: the multipliers rise while a constraint is broken and fall back to zero once it is met.</figcaption>
         </figure>
         <p class="tools">Tools: Python, PyTorch, PPO, SAC, Lagrangian methods, linear programming (HiGHS), SLURM</p>
+      </article>
+      <article class="project">
+        <h3>Mapping Job Titles to Occupations with Retrieval and Open LLMs</h3>
+        <div class="where">NLP, LLM evaluation · 2026 · <a href="https://github.com/prakafle/occucode">github.com/prakafle/occucode</a></div>
+        <p><strong>Problem:</strong> Labor-market and HR data is full of messy job titles like "Sr. Acct Mgr" or "embedded engineer - remote" that need a standard occupation code before you can analyze them. The usual pitch is to use an LLM. I wanted to know if it actually helps over plain retrieval, where it breaks, and if its confidence means anything.</p>
+        <p><strong>Approach:</strong> Used the 1,016 occupations and about 45,000 unique titles in O*NET 31.0. I held out 15% of occupations completely, so no training title came from them, and wrote 2,000 rewritten test titles with abbreviations, typos, posting noise and one-word titles. I built a TF-IDF classifier and a fine-tuned bge-base retriever, then had Qwen3-8B and Qwen3-1.7B (served with vLLM, output constrained to a JSON schema) rerank the top 10 candidates. I also tried a few-shot version that shows known titles for each candidate, and a tool-calling agent that can search and look up occupations. Everything ran on open-weight models on A100s on the MSU HPCC. I compared each method with retrieval on the same titles using paired bootstrap intervals, calibrated abstention thresholds with Clopper-Pearson bounds, and used Phi-4 as an independent judge to check the labels.</p>
+        <p><strong>Result:</strong> Plain reranking with the 8B model lost 6.5 points to retrieval on familiar occupations but gained 21 points on unseen ones. Showing a few labeled titles per candidate fixed the first problem: it beat retrieval by 2.4 points on test and 5.7 on edge cases, though a simple TF-IDF classifier was only 1.5 points behind. The agent hardly used its tools. The 8B model answered right away every time, and the 1.7B model used five times the tokens and did worse. No confidence signal was reliable enough to abstain at the exact-code level. At the broad occupation-group level a calibrated threshold met its 20% error target on test, but error rose to 37% on unseen occupations. The LLM judge accepted 74% of answers the labels called wrong, partly because some O*NET labels are catch-all categories, so exact match understates quality and the judge overstates it.</p>
+        <figure class="wide">
+          <img src="images/web/ml-occucode-llm-gain.png" alt="Accuracy change against retrieval top-1 for six LLM setups on test, unseen-occupation and edge-case titles, with 95% intervals" loading="lazy">
+          <figcaption>Accuracy change against retrieval alone for each LLM setup, with 95% paired bootstrap intervals. The LLMs help most on occupations they never saw in training.</figcaption>
+        </figure>
+        <p class="tools">Tools: Python, sentence-transformers, vLLM, Qwen3, Hugging Face, scikit-learn, conformal calibration, SLURM</p>
       </article>
     </div>
   </main>
